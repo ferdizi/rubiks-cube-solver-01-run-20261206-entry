@@ -20,7 +20,7 @@ process.umask(0o022);
 for (const id of readdirSync(I).sort()) {
   const cube = fromFacelets(readFileSync(join(I, id, 'cube.txt'), 'utf8').trim());
   if (cube === null) throw new Error(`${id}/cube.txt names no cube`);
-  let result = solveCube(cube, { budget: NODES_PER_CUBE, p2cap: 3000, p2mode: 'ida' });
+  let result = solveCube(cube, { budget: NODES_PER_CUBE, p2cap: 10000, p2mode: 'ida' });
   if (result.moves === null) {
     // Safety net: a longer search for a first solution of up to 26 moves.
     result = solveCube(cube, { budget: NODES_PER_CUBE * 2, maxLen: 26, p2cap: 10000, p2mode: 'ida' });
